@@ -11,7 +11,7 @@ A time counting device used to retrieve the current Minecraft world time. Featur
 |$E056|Years|
 |$E058|Uptime (Ticks)|
 |$E05A|Timer A|
-|$E05D|Timer B|
+|$E05C|Timer B|
 |$E05E|IRQ Mask|
 |$E05F|NMI Mask|
 

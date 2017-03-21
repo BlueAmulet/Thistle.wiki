@@ -1,6 +1,3 @@
-General IO  
-==========  
-
 The General IO region is used for basic input/output and for reading/queuing signals.  
 
 | Address | Name |

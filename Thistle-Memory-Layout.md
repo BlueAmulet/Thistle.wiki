@@ -1,6 +1,3 @@
-Thistle Memory Map
-==================
-
 |Address|Size|Description|
 |-|-|-|
 |$0000-$0FFF|$1000|Memory Bank 0 (Zero Page+Stack)|

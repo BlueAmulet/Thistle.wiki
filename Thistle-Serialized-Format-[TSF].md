@@ -1,6 +1,3 @@
-Thistle Serialized Format [TSF]
-===============================
-
 TSF is a tag based format used for serializing data between the 6502 Core and Java. It's used for communicating with Components and Signals.
 
 Each type beings with a byte describing what follows. Arrays and Maps are a series of tags followed by an End Tag.

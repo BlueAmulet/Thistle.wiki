@@ -27,12 +27,15 @@ Removes a component mapping from the Component Access area.
 2: Reset Mappings (buffer ignored)  
 Info: Number of components unmapped  
 
-3: Component List (String, UUID, or no input)  
+3: Component List (String, UUID, number, or no input)  
 Status: 0=Listed, 1=Bad I/O  
 Info: Number of components found  
-Searches for and lists components available in the computer.  
-
-Later versions of Thistle will accept a root array with no objects to list all components in the system. (This differs from no input as no input means not even an End Tag is in the buffer)  
+Searches for and lists components available in the computer. Returns UUID (address) + String (name) pairs.
+  
+Strings will search via name  
+UUID will search via address  
+number will return info about the component in the respective access slot  
+no input will list all components in the system.  
 
 4: Destroy Value Object (Value object)  
 Status: 0=Destroyed, 1=Bad I/O  

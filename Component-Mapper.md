@@ -64,7 +64,7 @@ A unsigned 16bit value indicating how many 4KB banks of memory are available
 **Memory Bank Mask:**  
 Read: Get current bank mask  
 Write: Modify memory bank masking  
-A bitmask describing how memory should be masked for shared banks. Set bits to 1 to show devices and 0 to show memory.  
+A bitmask describing how memory should be masked for shared banks. Set bits to 0 to show devices and 1 to show memory.  
 
 [000000**1**] Memory Bank 10 (Components 48-63)  
 [00000**1**0] Memory Bank 11 (Components 32-47)  

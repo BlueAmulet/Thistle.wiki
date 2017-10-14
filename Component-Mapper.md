@@ -66,8 +66,8 @@ Read: Get current bank mask
 Write: Modify memory bank masking  
 A bitmask describing how memory should be masked for shared banks. Set bits to 0 to show devices and 1 to show memory.  
 
-[000000**1**] Memory Bank 10 (Components 48-63)  
-[00000**1**0] Memory Bank 11 (Components 32-47)  
-[0000**1**00] Memory Bank 12 (Components 16-31)  
-[000**1**000] Memory Bank 13 (Components 0-15)  
-[00**1**0000] Memory Bank 15 (EEPROM Code Access)  
+[0000000**1**] Memory Bank 10 (Components 48-63)  
+[000000**1**0] Memory Bank 11 (Components 32-47)  
+[00000**1**00] Memory Bank 12 (Components 16-31)  
+[0000**1**000] Memory Bank 13 (Components 0-15)  
+[000**1**0000] Memory Bank 15 (EEPROM Code Access)  

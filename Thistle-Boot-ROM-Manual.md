@@ -1,0 +1,54 @@
+# Thistle Boot ROM Manual
+
+The Thistle boot ROM is an environment for live-writing 6502 programs that isn't as painful as trying to type them in as hex dumps, and does not require using any external programs, though is arguably more painful than writing them using an external assembler.
+
+If any unmanaged disk is present, it will boot from that.
+
+If managed disks are present, for each, it attempts to load and run a file called "Thistle/boot" or "Thistle" (checked in that order), which contains raw assembled 6502 code, at $0200.
+
+If it hasn't managed to boot anything, it provides a prompt.
+
+# The Prompt
+
+The prompt maintains a current "writing pointer", shown as `$0200 >` on startup.
+
+(If reading the boot ROM, see the label `commands`.)
+
+Typing a 6502 instruction (such as `LDA #$00`) writes it and advances the writing pointer.
+
+(Note that in the current version of the boot ROM as of writing, it's not possible to move the writing pointer arbitrarily without modifying the boot ROM directly or writing a sequence of instructions first to add commands.)
+
+The commands the boot ROM does provide allow for loading and saving memory.
+
+These operate on the *last* filesystem shown in the "Checking filesystems..." display.
+
+`ls/list [dir]`: Lists the contents of a directory (if not provided, the root) of the first filesystem.
+
+`load [name]`: Loads a file and resets the writing pointer to `$0200`.
+
+`save [name]`: Saves a file with a given name based on memory content up to the writing pointer.
+
+`run`: Runs the code at $0200.
+
+## A Simple Test
+
+Entering the following into the prompt on startup (i.e. when `$0200 >` is shown) will write 'A' on the terminal.
+
+```
+LDA #$41
+STA $E003
+LDA #$0A
+STA $E003
+RTS
+run
+```
+
+Commented, the code is:
+
+```
+LDA #$41 ; 'A'
+STA $E003 ; E003 is the terminal output (see General IO)
+LDA #$0A ; newline
+STA $E003
+RTS
+```

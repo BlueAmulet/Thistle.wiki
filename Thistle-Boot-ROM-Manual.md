@@ -16,8 +16,6 @@ The prompt maintains a current "writing pointer", shown as `$0200 >` on startup.
 
 Typing a 6502 instruction (such as `LDA #$00`) writes it and advances the writing pointer.
 
-(Note that in the current version of the boot ROM as of writing, it's not possible to move the writing pointer arbitrarily without modifying the boot ROM directly or writing a sequence of instructions first to add commands.)
-
 The commands the boot ROM does provide allow for loading and saving memory.
 
 These operate on the *last* filesystem shown in the "Checking filesystems..." display.
@@ -29,6 +27,16 @@ These operate on the *last* filesystem shown in the "Checking filesystems..." di
 `save [name]`: Saves a file with a given name based on memory content up to the writing pointer.
 
 `run`: Runs the code at $0200.
+
+In later versions of the boot ROM (>= aeb675b), additional commands are available:
+
+`fs [uuid]`: Sets the filesystem. Useful if the default filesystem is incorrect (for example, tmpfs). The UUID must be written in full.
+
+`at [addr]`: Sets the writing pointer. For example, `at 0200` returns the prompt to showing `$0200 >`.
+
+`db [byte]`: Writes a byte as-is. For example, `db 60` is equivalent to `RTS`.
+
+(Note that in versions of the boot ROM before this, it's not possible to move the writing pointer arbitrarily without modifying the boot ROM directly or writing a sequence of instructions first to add commands.)
 
 ## A Simple Test
 

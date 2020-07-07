@@ -64,7 +64,11 @@ RTS
 ## Specific Advisory Regarding Relative Branch Instructions
 
 Relative branch instructions are based around relative offsets.
-The assembler can't translate these from absolute addresses automatically.
-Instead, the instruction formats used for these are `0x05` (skip forward 5 bytes after the end of the instruction), and `-0x05` (skip backwards 5 bytes before the end - yes, the end - of the instruction).
-So `BRA -0x02` is an infinite loop with no instructions in the middle.
 
+The assembler can't translate these from absolute addresses automatically.
+
+Instead, the instruction formats used for these are of the form `0x??` / `-0x??`. These contain the offset in hexadecimal (positive and negative respectively, though a positive offset above 0x7F overflows to a negative offset, and a negative offset above 0x80 underflows to a positive offset)
+
+For example, `0x05` (skip forward 5 bytes after the end of the instruction), and `-0x05` (skip backwards 5 bytes before the end - yes, the end - of the instruction).
+
+So `BRA -0x02` is an infinite loop with no instructions in the middle.

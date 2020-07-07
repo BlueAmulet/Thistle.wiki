@@ -60,3 +60,11 @@ LDA #$0A ; newline
 STA $E003
 RTS
 ```
+
+## Specific Advisory Regarding Relative Branch Instructions
+
+Relative branch instructions are based around relative offsets.
+The assembler can't translate these from absolute addresses automatically.
+Instead, the instruction formats used for these are `0x05` (skip forward 5 bytes after the end of the instruction), and `-0x05` (skip backwards 5 bytes before the end - yes, the end - of the instruction).
+So `BRA -0x02` is an infinite loop with no instructions in the middle.
+
